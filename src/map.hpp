@@ -273,16 +273,16 @@ template<
           return it->data;
        }
 
-       bool operator==(const iterator &rhs) const { return it == rhs.it; }
+       bool operator==(const iterator &rhs) const { return it == rhs.it && m == rhs.m; }
 
-       bool operator==(const const_iterator &rhs) const { return it == rhs.it; }
+       bool operator==(const const_iterator &rhs) const { return it == rhs.it && m == rhs.m; }
 
        /**
     * some other operator for iterator.
         */
-       bool operator!=(const iterator &rhs) const { return it != rhs.it; }
+       bool operator!=(const iterator &rhs) const { return it != rhs.it || m != rhs.m; }
 
-       bool operator!=(const const_iterator &rhs) const { return it != rhs.it; }
+       bool operator!=(const const_iterator &rhs) const { return it != rhs.it || m != rhs.m; }
 
        /**
     * for the support of it->first.
@@ -364,13 +364,13 @@ template<
           return it->data;
        }
 
-       bool operator==(const const_iterator &rhs) const { return it == rhs.it; }
+       bool operator==(const const_iterator &rhs) const { return it == rhs.it && m == rhs.m; }
 
-       bool operator==(const iterator &rhs) const { return it == rhs.it; }
+       bool operator==(const iterator &rhs) const { return it == rhs.it && m == rhs.m; }
 
-       bool operator!=(const const_iterator &rhs) const { return it != rhs.it; }
+       bool operator!=(const const_iterator &rhs) const { return it != rhs.it || m != rhs.m; }
 
-       bool operator!=(const iterator &rhs) const { return it != rhs.it; }
+       bool operator!=(const iterator &rhs) const { return it != rhs.it || m != rhs.m; }
 
        const value_type *operator->() const noexcept {
           if (it == nullptr) return nullptr;
